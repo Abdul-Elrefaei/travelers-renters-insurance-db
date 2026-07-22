@@ -1,0 +1,11 @@
+"ClaimID","ClaimAmount","ClaimStatus","CustomerStatus","PolicyStartDate","PolicyEndDate","PolicyDurationDays","FirstName","LastName","Age"
+"100116",37500.00,Approved,Expired,2022-04-03,2023-04-03,365,Stephanie,Clark,30
+"100110",34000.00,Approved,Active,2022-06-08,2023-06-08,365,Amanda,Taylor,33
+"100120",33000.00,Denied,Cancelled,2022-05-17,2023-05-17,365,Rebecca,Allen,32
+"100103",32000.00,Denied,Cancelled,2023-03-22,2024-03-22,366,Michael,Chen,45
+"100114",31000.00,Approved,Active,2022-07-12,2023-07-12,365,Laura,White,36
+"100109",30000.00,Approved,Active,2023-04-11,2024-04-11,366,Thomas,Anderson,47
+"100106",28500.00,Approved,Cancelled,2021-12-10,2022-12-10,365,Jennifer,Miller,39
+"100119",27500.00,Pending,Pending,2023-08-22,,,Jason,Hall,49
+"100117",25500.00,Approved,Active,2023-03-05,2024-03-05,366,Brian,Lewis,38
+"100113",23500.00,Approved,Active,2023-01-28,2024-01-28,365,Daniel,Lee,24

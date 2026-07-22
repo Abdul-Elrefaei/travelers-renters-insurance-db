@@ -1,40 +1,78 @@
-# Travelers Classroom Challenge: Renters Insurance
+# Travelers Classroom Challenge: Renters Insurance Retention
 
-OPIM 3204 (Database Design and Management) project built for the Travelers Business Insights & Analytics Leadership Development Program (BI&A LDP) Classroom Challenge.
+Relational database and SQL analysis developed for the Travelers Business Insights & Analytics Leadership Development Program Classroom Challenge in OPIM 3204 at the University of Connecticut School of Business.
 
-**Team:** Zhijie Cai, Vincent Chan, Abdulrahman Elrefaei  
-**Course:** OPIM 3204 — Database Design and Management  
-**Institution:** University of Connecticut School of Business, Fall 2025
+**Team:** Zhijie Cai, Vincent Chan, and Abdulrahman Elrefaei<br>
+**Course:** OPIM 3204 — Database Design and Management<br>
+**Term:** Fall 2025<br>
+**Technology:** MySQL-compatible SQL and DBeaver
 
-## The Problem
+> This academic project uses simulated data and is not affiliated with, endorsed by, or based on proprietary data from Travelers.
 
-Renters insurance retention is difficult due to customer mobility and life changes. Travelers needed a data-driven approach to understand why customers cancel, when they renew, and what drives long-term loyalty.
+## Business Problem
 
-## Project Goals
+Renters frequently move, experience income changes, or reconsider coverage as their circumstances change. The project examined how customer characteristics, policy activity, claims, payments, service interactions, and digital engagement could be organized and analyzed to better understand renewal and cancellation behavior.
 
-- **Customer Behavior & Background** — Profile customer demographics, income levels, job security, and location patterns against policy outcomes
-- **Customer Service Experience** — Analyze service interactions, satisfaction scores, and channel usage to identify retention levers
-- **Loyalty & Incentive Program** — Identify renewal patterns and premium change sensitivity to inform incentive design
+The analysis focused on three questions:
 
-## Database Schema
+1. Which customer and policy characteristics are associated with active, pending, cancelled, and expired policies?
+2. How do claims frequency and claim severity relate to policy outcomes?
+3. Which cancellation reasons suggest actionable retention opportunities?
 
-Custom schema adapted from the Sakila database structure for a renters insurance domain. Key tables:
+## Database Design
 
-- `CUSTOMER` — Demographics, income level, job security, contact info
-- `POLICY` — Coverage details, premium, policy type, customer status, cancellation reason
-- `AGENT` — Agent assignments by department
-- `RENTALPROPERTY` — Property details, lease dates, monthly rent
-- `policy_property` — Many-to-many link between policies and properties
-- `RENEWAL` — Renewal history, renewal status, premium change %, method, channel
-- `PAYMENT` — Payment date, amount, method, status
-- `CLAIM` — Claim date, amount, status, resolution time
-- `customer_service` — Service type, channel, satisfaction score
-- `DATATRAFFIC` — Web/app session behavior, time spent, actions performed
+The normalized relational model connects ten business entities:
 
-Relationships include One-to-Many (Customer → Policy, Policy → Renewal) and Many-to-Many (Policy ↔ RentalProperty).
+- `CUSTOMER` — customer demographics, income range, job security, and location
+- `POLICY` — policy dates, premiums, coverage, status, and cancellation reason
+- `AGENT` — agent identity and department
+- `RENTAL_PROPERTY` — insured property and lease information
+- `POLICY_PROPERTY` — associative table linking policies and properties
+- `RENEWAL` — renewal dates, status, and premium changes
+- `PAYMENT` — payment amount, status, and method
+- `CLAIM` — claim amount, status, and resolution time
+- `CUSTOMER_SERVICE` — service channel, interaction type, and satisfaction
+- `DATA_TRAFFIC` — website or application engagement activity
 
-## Files
+Primary keys, foreign keys, `NOT NULL`, `UNIQUE`, and `CHECK` constraints support referential integrity and data quality. See the [entity-relationship diagram](docs/entity_relationship_diagram.pdf) and [schema](sql/insurance_schema.sql).
 
-- `sakila-schema.sql` — Full database schema (DDL)
-- `sakila-data.sql` — Sample data (DML)
-- `OPIM_3204_Group2_Report.pdf` — Final presentation deck
+## Analysis
+
+The four documented SQL analyses combine customer, policy, and claims data through joins, aggregation, filtering, sorting, and a derived-table subquery. See [retention_analysis.sql](sql/retention_analysis.sql).
+
+### 1. Policy status overview
+
+Active policies represented the largest share of the simulated portfolio. Cancelled and expired policies had higher average premiums and coverage amounts than active policies, indicating segments for proactive outreach.
+
+### 2. Claims activity by customer
+
+Claims frequency and total claim cost varied across customers. High claim activity alone did not consistently correspond with cancellation, suggesting that the post-claim experience may matter alongside claim severity.
+
+### 3. High-value claims and policy outcomes
+
+The ten largest claims appeared across active, pending, cancelled, and expired policies. Large claims did not automatically result in churn.
+
+### 4. Cancellation reasons
+
+Among policies with a recorded cancellation reason, policy expiration and non-payment appeared most frequently. The findings support renewal reminders, payment flexibility, and targeted service after major claims.
+
+## Repository Structure
+
+```text
+.
+├── docs/
+│   ├── entity_relationship_diagram.pdf
+│   └── final_presentation.pdf
+├── results/
+│   ├── cancellation_reasons.csv
+│   ├── claims_by_customer.csv
+│   ├── high_value_claims.csv
+│   └── policy_status_overview.csv
+└── sql/
+    ├── insurance_schema.sql
+    └── retention_analysis.sql
+```
+
+## Reproducibility Note
+
+The original database export was not retained with the submitted course files. The schema and analysis queries in this repository were reconstructed from the team's submitted ERD, final presentation, written query documentation, and preserved CSV outputs. The files in `results/` are the original course-project exports; the repository does not fabricate or substitute missing source records.
