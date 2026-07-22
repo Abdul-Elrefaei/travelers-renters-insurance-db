@@ -72,7 +72,3 @@ Among policies with a recorded cancellation reason, policy expiration and non-pa
     ├── insurance_schema.sql
     └── retention_analysis.sql
 ```
-
-## Reproducibility Note
-
-The original database export was not retained with the submitted course files. The schema and analysis queries in this repository were reconstructed from the team's submitted ERD, final presentation, written query documentation, and preserved CSV outputs. The files in `results/` are the original course-project exports; the repository does not fabricate or substitute missing source records.
