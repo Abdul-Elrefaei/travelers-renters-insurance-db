@@ -1,0 +1,5 @@
+"CustomerStatus","TotalPolicies","TotalCustomers","AvgPremium","AvgCustomerAge","AvgCoverageAmount"
+Active,90,65,47.633333,34.9111,55944.444444
+Pending,28,21,42.857143,34.9286,50000.000000
+Cancelled,24,20,55.458333,35.4167,79166.666667
+Expired,8,6,56.000000,37.0000,75562.500000
