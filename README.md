@@ -2,7 +2,7 @@
 
 Relational database and SQL analysis developed for the Travelers Business Insights & Analytics Leadership Development Program Classroom Challenge in OPIM 3204 at the University of Connecticut School of Business.
 
-**Team:** Zhijie Cai, Vincent Chan, and Abdulrahman Elrefaei<br>
+**Team:** Abdulrahman Elrefaei, Vincent Chan, and Zhijie Cai<br>
 **Course:** OPIM 3204 — Database Design and Management<br>
 **Term:** Fall 2025<br>
 **Technology:** MySQL-compatible SQL and DBeaver
@@ -73,6 +73,3 @@ Among policies with a recorded cancellation reason, policy expiration and non-pa
     └── retention_analysis.sql
 ```
 
-## Reproducibility Note
-
-The original database export was not retained with the submitted course files. The schema and analysis queries in this repository were reconstructed from the team's submitted ERD, final presentation, written query documentation, and preserved CSV outputs. The files in `results/` are the original course-project exports; the repository does not fabricate or substitute missing source records.
